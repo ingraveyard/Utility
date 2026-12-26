@@ -4,6 +4,8 @@
 
 **Один каталог. Официальные источники. Быстрое скачивание.**
 
+Curated Android TV and Google TV utilities: file managers, media players, APK sideloading tools and official release links for TV setup. Third-party mirrors include original source attribution and SHA-256 checksums.
+
 [📺 Android TV](#android-tv) · [💻 Windows и ПК](#windows-и-пк) · [📦 Наши зеркала](#зеркала-релизов)
 
 </div>
