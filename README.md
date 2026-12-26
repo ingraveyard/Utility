@@ -16,12 +16,12 @@ Curated Android TV and Google TV utilities: file managers, media players, APK si
 
 | Приложение | Для чего | Скачать |
 | :--- | :--- | :--- |
-| **Material Files** | Файловый менеджер; открыть APK с USB | [⬇ APK](https://github.com/watanabe9714-ux/Utility/releases/download/material-files-v1.7.5/app-release-universal.apk) · [Автор](https://github.com/zhanghai/MaterialFiles/releases) |
+| **Material Files** | Файловый менеджер; открыть APK с USB | [⬇ APK](https://github.com/ingraveyard/Utility/releases/download/material-files-v1.7.5/app-release-universal.apk) · [Автор](https://github.com/zhanghai/MaterialFiles/releases) |
 | **TV Bro** | Браузер с управлением пультом | [⬇ Официальные релизы](https://github.com/truefedex/tv-bro/releases) |
-| **Just Player 0.220** | Видеоплеер для файлов и потоков | [⬇ APK](https://github.com/watanabe9714-ux/Utility/releases/download/just-player-v0.220/Just.Player.v0.220.apk) · [Оригинал 2026-11-12](https://github.com/moneytoo/Player/releases/tag/v0.220) |
-| **TorrServe MatriX.145.Client** | Клиент для потокового воспроизведения материалов, на которые у вас есть права | [⬇ APK](https://github.com/watanabe9714-ux/Utility/releases/download/torrserve-matrix-145-client/TorrServe_MatriX.145.Client.apk) · [Оригинал 2026-11-12](https://github.com/YouROK/TorrServe/releases/tag/MatriX.145.Client) |
-| **SmartTube 32.99 Stable** | Видеоклиент для Android TV | [⬇ APK](https://github.com/watanabe9714-ux/Utility/releases/download/smarttube-32.99-stable/SmartTube_stable_32.99_universal.apk) · [Оригинал 2026-12-18](https://github.com/yuliskov/SmartTube/releases/tag/32.99s) |
-| **ByeByeDPI 1.8.3** | Локальный сетевой инструмент без шифрования трафика | [⬇ APK](https://github.com/watanabe9714-ux/Utility/releases/download/byebyedpi-v1.8.3/ByeByeDPI-v1.8.3-universal-release.apk) · [Оригинал 2026-12-10](https://github.com/romanvht/ByeByeDPI/releases/tag/v.1.8.3) |
+| **Just Player 0.220** | Видеоплеер для файлов и потоков | [⬇ APK](https://github.com/ingraveyard/Utility/releases/download/just-player-v0.220/Just.Player.v0.220.apk) · [Оригинал 2026-11-12](https://github.com/moneytoo/Player/releases/tag/v0.220) |
+| **TorrServe MatriX.145.Client** | Клиент для потокового воспроизведения материалов, на которые у вас есть права | [⬇ APK](https://github.com/ingraveyard/Utility/releases/download/torrserve-matrix-145-client/TorrServe_MatriX.145.Client.apk) · [Оригинал 2026-11-12](https://github.com/YouROK/TorrServe/releases/tag/MatriX.145.Client) |
+| **SmartTube 32.99 Stable** | Видеоклиент для Android TV | [⬇ APK](https://github.com/ingraveyard/Utility/releases/download/smarttube-32.99-stable/SmartTube_stable_32.99_universal.apk) · [Оригинал 2026-12-18](https://github.com/yuliskov/SmartTube/releases/tag/32.99s) |
+| **ByeByeDPI 1.8.3** | Локальный сетевой инструмент без шифрования трафика | [⬇ APK](https://github.com/ingraveyard/Utility/releases/download/byebyedpi-v1.8.3/ByeByeDPI-v1.8.3-universal-release.apk) · [Оригинал 2026-12-10](https://github.com/romanvht/ByeByeDPI/releases/tag/v.1.8.3) |
 | **Lampa 1.14.1** | Медиаинтерфейс для Android TV | [APK автора](https://github.com/lampa-app/LAMPA/releases/download/v1.14.1/app-lite-release.apk) · [14.12.2026](https://github.com/lampa-app/LAMPA/releases/tag/v1.14.1) |
 | **Prisma TV 1.4.3** | Интерфейс для мультимедиа | [APK автора](https://github.com/Sheinices/Prisma_TV/releases/download/v1.4.3/Prisma.v1.4.3.apk) · [20.12.2026](https://github.com/Sheinices/Prisma_TV/releases/tag/v1.4.3) |
 | **Zona** | Медиакаталог для Android | [Сайт разработчика](https://az1.zona.pub/download) |
@@ -38,18 +38,18 @@ Curated Android TV and Google TV utilities: file managers, media players, APK si
 
 ## Зеркала релизов
 
-[📦 Все файлы Utility Releases](https://github.com/watanabe9714-ux/Utility/releases)
+[📦 Все файлы Utility Releases](https://github.com/ingraveyard/Utility/releases)
 
 Для каждого зеркала доступны исходники приложения, лицензия и SHA-256. Выберите нужный выпуск ниже.
 
-- [Just Player 0.220](https://github.com/watanabe9714-ux/Utility/releases/tag/just-player-v0.220) · moneytoo/Player · Unlicense
-- [TorrServe MatriX.145.Client](https://github.com/watanabe9714-ux/Utility/releases/tag/torrserve-matrix-145-client) · YouROK/TorrServe · GPL-3.0
-- [ByeByeDPI 1.8.3](https://github.com/watanabe9714-ux/Utility/releases/tag/byebyedpi-v1.8.3) · romanvht/ByeByeDPI · GPL-3.0
-- [SmartTube 32.99 Stable](https://github.com/watanabe9714-ux/Utility/releases/tag/smarttube-32.99-stable) · yuliskov/SmartTube · MIT
+- [Just Player 0.220](https://github.com/ingraveyard/Utility/releases/tag/just-player-v0.220) · moneytoo/Player · Unlicense
+- [TorrServe MatriX.145.Client](https://github.com/ingraveyard/Utility/releases/tag/torrserve-matrix-145-client) · YouROK/TorrServe · GPL-3.0
+- [ByeByeDPI 1.8.3](https://github.com/ingraveyard/Utility/releases/tag/byebyedpi-v1.8.3) · romanvht/ByeByeDPI · GPL-3.0
+- [SmartTube 32.99 Stable](https://github.com/ingraveyard/Utility/releases/tag/smarttube-32.99-stable) · yuliskov/SmartTube · MIT
 
 ### Material Files 1.7.5 · Проводник для Android
 
-**[Скачать универсальный APK](https://github.com/watanabe9714-ux/Utility/releases/download/material-files-v1.7.5/app-release-universal.apk)** · [Все файлы выпуска](https://github.com/watanabe9714-ux/Utility/releases/tag/material-files-v1.7.5)
+**[Скачать универсальный APK](https://github.com/ingraveyard/Utility/releases/download/material-files-v1.7.5/app-release-universal.apk)** · [Все файлы выпуска](https://github.com/ingraveyard/Utility/releases/tag/material-files-v1.7.5)
 
 Стороннее приложение **Hai Zhang**. Здесь хранится неизменённая копия официального APK, без пересборки и переподписи. Для установки откройте файл на Android системным установщиком.
 
