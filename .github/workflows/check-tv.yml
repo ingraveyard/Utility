@@ -1,0 +1,20 @@
+name: Check official TV releases
+on:
+  push:
+    branches: [catalog/check-tv-assets-202612]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for item in moneytoo/Player:v0.220 YouROK/TorrServe:MatriX.145.Client yuliskov/SmartTube:32.99s romanvht/ByeByeDPI:v.1.8.3 lampa-app/LAMPA:v1.14.1 Sheinices/Prisma_TV:v1.4.3; do
+            repo=${item%:*}
+            tag=${item#*:}
+            gh api "repos/$repo/releases/tags/$tag" --jq '[.name,.tag_name,.published_at,.prerelease],(.assets[]|select(.name|endswith(".apk"))|[.name,.digest,.size]) | @tsv' || true
+            gh api "repos/$repo/contents?ref=$tag" --jq '.[]|.name|select(test("license|notice|copying|.gitmodules";"i"))' || true
+          done
