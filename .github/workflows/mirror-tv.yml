@@ -1,0 +1,70 @@
+name: Publish verified TV releases
+on:
+  push:
+    branches: [catalog/check-tv-assets-202612]
+    paths: [.github/workflows/mirror-tv.yml]
+permissions:
+  contents: write
+jobs:
+  mirror:
+    if: github.repository == 'watanabe9714-ux/Utility' && github.event.before == '51863ddcc83dc65bbfc79c5a4e74e8a32332cae4'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{"repo":"moneytoo/Player","ref":"v0.220","tag":"just-player-v0.220","apk":"Just.Player.v0.220.apk","title":"Just Player 0.220","license":"Unlicense","date":"2026-11-12","sha":"6df39ae74464ec8b9cb8bb3992ee3ab508513a11","hash":"fbcfa69f7e9887cb17f3e372f16f60be228003167901b2c2ad22c32ead416430"},{"repo":"YouROK/TorrServe","ref":"MatriX.145.Client","tag":"torrserve-matrix-145-client","apk":"TorrServe_MatriX.145.Client.apk","title":"TorrServe MatriX.145.Client","license":"GPL-3.0","date":"2026-11-12","sha":"6b2f8d40230ec06b738d7fa070726a43e069ae2a","hash":"776d8da843b062251604cb8d5a49f33c869f443f91884e42af8bcc04e7cc29a5"},{"repo":"romanvht/ByeByeDPI","ref":"v.1.8.3","tag":"byebyedpi-v1.8.3","apk":"ByeByeDPI-v1.8.3-universal-release.apk","title":"ByeByeDPI 1.8.3","license":"GPL-3.0","date":"2026-12-10","sha":"0815998d9ed00b9a4e44fde3642a7110b166d8fe","hash":"0bd6671769e17c5363f7e70805deaa62e7c74794beb4913d88434024f6c33bc5"},{"repo":"yuliskov/SmartTube","ref":"32.99s","tag":"smarttube-32.99-stable","apk":"SmartTube_stable_32.99_universal.apk","title":"SmartTube 32.99 Stable","license":"MIT","date":"2026-12-18","sha":"c056940aa7074b767f610992f6b4c1b0c6f49c24","hash":"d488c752e1b44b04dcc0e557603ffbd45515840709aff853786da20e3b0342ff"}]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    name: ${{ matrix.tag }}
+    env:
+      UP: ${{ matrix.repo }}
+      VER: ${{ matrix.ref }}
+      REV: ${{ matrix.sha }}
+      APK: ${{ matrix.apk }}
+      SHA: ${{ matrix.hash }}
+      TAG: ${{ matrix.tag }}
+      TITLE: ${{ matrix.title }}
+      LICENSE_NAME: ${{ matrix.license }}
+      RELEASE_DATE: ${{ matrix.date }}
+    steps:
+      - name: Verify signed upstream APK and package exact source with submodules
+        run: |
+          set -euo pipefail
+          url="https://github.com/$UP"
+          curl --retry 3 -fsSL "$url/releases/download/$VER/$APK" -o "$APK"
+          echo "$SHA  $APK" > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$APK" > signer.txt
+          grep 'certificate SHA-256 digest' signer.txt
+          export GIT_ALLOW_PROTOCOL=https
+          git clone --quiet --depth=1 --branch "$VER" "$url.git" source
+          test "$(git -C source rev-parse HEAD)" = "$REV"
+          git -C source submodule update --init --recursive --depth 1
+          git -C source submodule status --recursive > modules.txt
+          if grep -Eq '^[-+U]' modules.txt; then exit 1; fi
+          cp source/LICENSE LICENSE
+          test -s LICENSE
+          tar --exclude=.git --exclude='*.jks' --exclude='*.keystore' --exclude='*.p12' --exclude='*.key' --exclude='*.pem' --exclude='local.properties' --exclude='.env*' -czf "$TAG.tar.gz" source
+          sha256sum "$TAG.tar.gz" LICENSE >> SHA256SUMS
+          cat > notes.md <<EOF
+          **[$UP]($url)** · [$VER]($url/releases/tag/$VER) · $RELEASE_DATE · [$LICENSE_NAME]($url/blob/$REV/LICENSE)
+
+          Стороннее приложение. APK скопирован без изменений и повторной подписи. Авторство и права принадлежат разработчикам проекта. Распространяется без гарантий.
+
+          [Соответствующие исходники]($url/tree/$REV) приложены в **$TAG.tar.gz** вместе с уведомлениями авторов. Автоматические архивы GitHub Source code относятся к Utility.
+
+          SHA-256 APK: $SHA
+          EOF
+          if [[ "$TAG" == torrserve-* ]]; then echo -e '\nЭто клиент. Сервер нужно запустить отдельно. Совместимость с Prisma на телевизоре не проверена.' >> notes.md; fi
+      - name: Publish once and verify all downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: watanabe9714-ux/Utility
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" "$APK" LICENSE SHA256SUMS "$TAG.tar.gz" --target 5d16736ec8b87268c60ad0591b64a01179732576 --title "$TITLE · ${UP%/*}" --notes-file notes.md --latest=false
+          gh release download "$TAG" --dir check
+          cd check
+          sha256sum -c ../SHA256SUMS
+          cmp SHA256SUMS ../SHA256SUMS
+          echo "PASS $TAG"
